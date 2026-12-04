@@ -1,0 +1,35 @@
+{
+  "version": "0.1.0",
+  "types": {
+    "email":             {"label": "EMAIL",  "category": "personal",  "sensitivity": "medium", "default_action": "tokenize", "edition": "community",  "priority": 55, "description": "Adresse e-mail"},
+    "ipv4":              {"label": "IP",     "category": "network",   "sensitivity": "medium", "default_action": "tokenize", "edition": "community",  "priority": 40, "description": "Adresse IPv4 (qualifiée INTERNAL ou EXTERNAL selon les plages internes)"},
+    "ipv6":              {"label": "IP",     "category": "network",   "sensitivity": "medium", "default_action": "tokenize", "edition": "community",  "priority": 40, "description": "Adresse IPv6 (qualifiée INTERNAL ou EXTERNAL selon les plages internes)"},
+    "card":              {"label": "CARD",   "category": "financial", "sensitivity": "high",   "default_action": "block",    "edition": "community",  "priority": 60, "description": "Numéro de carte bancaire (contrôle de Luhn et préfixe émetteur)"},
+    "iban":              {"label": "IBAN",   "category": "financial", "sensitivity": "high",   "default_action": "tokenize", "edition": "community",  "priority": 70, "description": "IBAN (longueur par pays et modulo 97)"},
+    "secret_private_key":{"label": "SECRET", "category": "secret",    "sensitivity": "critical","default_action": "block",   "edition": "community",  "priority": 100, "description": "Clé privée PEM"},
+    "secret_url_credentials": {"label": "SECRET", "category": "secret", "sensitivity": "critical", "default_action": "block", "edition": "community", "priority": 95, "description": "Identifiant et mot de passe dans une URL (user:pass@)"},
+    "secret_jwt":        {"label": "SECRET", "category": "secret",    "sensitivity": "critical","default_action": "block",   "edition": "community",  "priority": 90, "description": "Jeton JWT"},
+    "secret_aws_access_key": {"label": "SECRET", "category": "secret", "sensitivity": "critical","default_action": "block",  "edition": "community",  "priority": 88, "description": "Identifiant de clé d'accès AWS"},
+    "secret_github_token": {"label": "SECRET", "category": "secret",  "sensitivity": "critical","default_action": "block",   "edition": "community",  "priority": 88, "description": "Jeton GitHub"},
+    "secret_slack_token":  {"label": "SECRET", "category": "secret",  "sensitivity": "critical","default_action": "block",   "edition": "community",  "priority": 88, "description": "Jeton Slack"},
+    "secret_anthropic_key":{"label": "SECRET", "category": "secret",  "sensitivity": "critical","default_action": "block",   "edition": "community",  "priority": 89, "description": "Clé d'API Anthropic"},
+    "secret_openai_key":   {"label": "SECRET", "category": "secret",  "sensitivity": "critical","default_action": "block",   "edition": "community",  "priority": 88, "description": "Clé d'API OpenAI"},
+    "secret_google_api_key": {"label": "SECRET", "category": "secret","sensitivity": "critical","default_action": "block",   "edition": "community",  "priority": 88, "description": "Clé d'API Google"},
+    "secret_azure_storage_key": {"label": "SECRET", "category": "secret", "sensitivity": "critical", "default_action": "block", "edition": "community", "priority": 88, "description": "Clé de compte de stockage Azure"},
+    "secret_bearer":     {"label": "SECRET", "category": "secret",    "sensitivity": "critical","default_action": "block",   "edition": "community",  "priority": 85, "description": "Jeton après « Bearer »"},
+    "secret_assignment": {"label": "SECRET", "category": "secret",    "sensitivity": "critical","default_action": "block",   "edition": "community",  "priority": 80, "description": "Valeur affectée à password, secret, api_key, token…"},
+    "rib_ma":            {"label": "RIB",    "category": "financial", "sensitivity": "high",   "default_action": "tokenize", "edition": "enterprise", "priority": 65, "description": "RIB marocain, 24 chiffres, clé modulo 97"},
+    "cin_ma":            {"label": "CIN",    "category": "personal",  "sensitivity": "high",   "default_action": "tokenize", "edition": "enterprise", "priority": 50, "description": "CIN / CNIE marocaine (mot-clé requis à proximité)"},
+    "phone_ma":          {"label": "PHONE",  "category": "personal",  "sensitivity": "medium", "default_action": "tokenize", "edition": "enterprise", "priority": 47, "description": "Numéro de téléphone marocain"},
+    "phone_ci":          {"label": "PHONE",  "category": "personal",  "sensitivity": "medium", "default_action": "tokenize", "edition": "enterprise", "priority": 47, "description": "Numéro de téléphone ivoirien (10 chiffres)"},
+    "phone_e164":        {"label": "PHONE",  "category": "personal",  "sensitivity": "medium", "default_action": "tokenize", "edition": "enterprise", "priority": 45, "description": "Numéro international au format +E.164"},
+    "hostname_internal": {"label": "HOST",   "category": "network",   "sensitivity": "medium", "default_action": "tokenize", "edition": "enterprise", "priority": 30, "description": "Nom d'hôte ou FQDN se terminant par un suffixe interne déclaré"}
+  },
+  "defaults": {
+    "internal_nets": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "127.0.0.0/8", "169.254.0.0/16", "fc00::/7", "fe80::/10", "::1/128"],
+    "internal_suffixes": ["local", "lan", "corp", "internal", "intra", "home.arpa"],
+    "context_window": 40,
+    "cin_keywords": ["cin", "cnie", "carte nationale", "carte d'identité", "carte d identite", "national id", "n° cin", "numéro cin"],
+    "phone_keywords": ["tel", "tél", "téléphone", "telephone", "phone", "mobile", "gsm", "whatsapp", "portable", "contact"]
+  }
+}
